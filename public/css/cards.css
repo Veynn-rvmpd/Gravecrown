@@ -1,0 +1,150 @@
+.hand-fan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+}
+
+.hand-card {
+  position: relative;
+  width: 158px;
+  min-height: 215px;
+  padding: 0.55rem;
+  border-radius: 6px;
+  border: 2px solid #594e43;
+  background: linear-gradient(180deg, #211c23 0%, #121015 100%);
+  color: var(--text-bone);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hand-card.is-playable:hover,
+.hand-card.is-playable:focus-visible {
+  transform: translateY(-7px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.75);
+  z-index: 5;
+}
+
+.hand-card.is-unplayable {
+  opacity: 0.54;
+  cursor: not-allowed;
+}
+
+.hand-card.type-attack { border-color: #7d252a; }
+.hand-card.type-defense { border-color: #466885; }
+.hand-card.type-skill { border-color: #496b43; }
+.hand-card.type-power { border-color: #a8842c; }
+.hand-card.type-curse { border-color: #733e85; background: linear-gradient(180deg, #1d1222, #0d0810); }
+
+.hand-card.is-upgraded .card-title {
+  color: #9ce08b;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.card-cost {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c8a248, #5c4311);
+  border: 1px solid #f0d78c;
+  color: #110d08;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  line-height: 1.15;
+  flex: 1;
+}
+
+.card-hotkey {
+  font-size: 0.7rem;
+  color: var(--text-ash);
+}
+
+.card-art {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 7, 10, 0.7);
+  border: 1px solid #2e2724;
+  border-radius: 4px;
+}
+
+.card-glyph-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.card-type-line {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-ash);
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  line-height: 1.25;
+  margin: 0;
+  flex: 1;
+}
+
+.card-preview {
+  font-size: 0.74rem;
+  color: var(--gold-bright);
+  border-top: 1px dashed #3a322d;
+  padding-top: 0.2rem;
+}
+
+.card-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 102%;
+  left: 0;
+  right: 0;
+  background: #100e13;
+  border: 1px solid var(--gold);
+  padding: 0.45rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  z-index: 25;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.85);
+}
+
+.hand-card:hover .card-tooltip,
+.hand-card:focus-visible .card-tooltip {
+  display: block;
+}
+
+.colorblind-mode .hand-card.type-attack::after,
+.colorblind-mode .hand-card.type-defense::after,
+.colorblind-mode .hand-card.type-skill::after,
+.colorblind-mode .hand-card.type-power::after {
+  content: attr(data-card-id);
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hand-card {
+    width: 140px;
+    min-height: 192px;
+  }
+}
